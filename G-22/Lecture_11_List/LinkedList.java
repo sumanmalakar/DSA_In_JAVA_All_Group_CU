@@ -1,0 +1,137 @@
+class Node {
+    int data;
+    Node next;
+
+    // constructor
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class LinkedList {
+    Node head = null;
+    Node tail = null;
+
+    // insertAtHead
+    void insertAtHead(int value) {
+        Node newNode = new Node(value);
+        if (head == null) {
+            head = tail = newNode;
+            return;
+        } else {
+            newNode.next = head;
+            head = newNode;
+            return;
+        }
+    }
+
+    //printing the list
+    void print(){
+        if(head == null){
+            System.out.println("List is empty");
+            return;
+        }
+        Node temp = head;
+        while (temp != null) {
+            if(temp.next == null){
+                System.out.print(temp.data);
+            }else{
+                System.out.print(temp.data+" -> ");
+            }
+            temp = temp.next;
+        }
+    }
+
+    // length of list
+    int length_of_list(){
+        int count = 0;
+        Node temp = head;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+    
+    // insert at tail
+    void insert_at_tail(int value){
+        Node newNode = new Node(value);
+        if(head == null) {
+            head = tail = newNode;
+        } else{
+            tail.next = newNode;
+            tail = newNode;
+        }
+    }
+    
+    // insert at position
+    void insert_at_position(int position, int value){
+        if(position <= 0){
+            System.out.println("Invalid Position");
+            return;      }
+        if(position == 1){
+            insertAtHead(value);
+            return;    }
+        Node newNode = new Node(value);
+        Node temp = head;
+        int i = 1;
+        while (i<position - 1 && temp != null) {
+            temp = temp.next; i++;
+        }
+        newNode.next = temp.next;
+        temp.next = newNode;
+    }
+    
+    // delete head
+    void delete_head(){
+        if(head == null){
+            System.out.println("List is already empty");
+            return;
+        }
+        head = head.next;
+    }
+
+    // delete tail
+    void delete_tail(){
+        if(head == null){
+            System.out.println("List is empty"); 
+            return;
+        }
+        Node temp = head;
+        while(temp.next != tail){
+            temp = temp.next;
+        }
+        temp.next = null;
+        tail = temp;
+    }
+    
+    // delete at specific position
+    void delete_at_position(int position){
+          if(position <= 0){
+            System.out.println("Invalid Position");
+            return;      }
+        if(position == 1){
+            delete_head();
+            return;    }
+        Node temp = head;
+        int i = 1;
+        while (i<position - 1 && temp.next != null) {
+            temp = temp.next; i++;
+        }
+        temp.next = temp.next.next;
+    }
+    // main function
+    public static void main(String[] args) {
+        LinkedList l1 = new LinkedList();
+        l1.insertAtHead(10);
+        l1.insert_at_tail(20);
+        l1.insert_at_tail(40);
+        l1.insert_at_position(3, 30);
+        l1.delete_at_position(3);
+        // l1.delete_tail();
+        // l1.delete_head();
+        l1.print();
+        System.out.println("\n Length of List = "+l1.length_of_list());
+    }
+}
